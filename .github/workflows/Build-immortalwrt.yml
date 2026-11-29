@@ -811,3 +811,24 @@ jobs:
         prerelease: false
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  cleanup:
+    name: 🧹 Cleanup Old Releases
+    needs: build-firmware
+    # 构建失败也要清理历史 Release；只有整个运行被取消时才跳过
+    if: always() && needs.build-firmware.result != 'cancelled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+    - name: 🛬 Checkout Repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+    - name: 🗑 清理超出保留次数的构建
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GH_REPO: ${{ github.repository }}
+        # 保留最近 5 次构建的 Release（每次构建含多台设备，按 run_id 整组保留）
+        KEEP_BUILDS: '5'
+      run: bash script/cleanup-old-releases.sh

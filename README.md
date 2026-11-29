@@ -14,6 +14,7 @@ ImmortalWrt AutoBuilder 是一个自动化的固件构建系统，用于定期�
 - **文件验证**: 自动生成 SHA256、SHA512、MD5 等多种哈希校验
 - **日期标记**: 在固件文件名中加入构建日期戳
 - **自动发布**: 构建完成后自动发布到 GitHub Releases
+- **自动清理**: 仅保留最近 5 次构建的 Release，更早的构建 Release 与 tag 自动删除（工作流里的 `KEEP_BUILDS` 可调）
 
 ### 📁 目录结构
 ```
@@ -25,6 +26,7 @@ ImmortalWrt AutoBuilder 是一个自动化的固件构建系统，用于定期�
 │   ├── device_targets.json   # 设备目标映射
 │   └── packages_*.txt        # 设备专用软件包列表
 ├── gxjc/                     # OpenClash IPK（由 Auto-update 维护，构建流程未读取）
+├── script/                   # 构建辅助脚本（含旧 Release 清理）
 ├── zdy_pkg/                  # 自定义软件包目录
 ├── zdy_fk_pkg/               # 分控自定义软件包目录
 ├── zdy_rjb.txt               # 主自定义包设备列表
@@ -92,6 +94,8 @@ https://mirrors.xxx.net/immortalwrt
 | --- | --- | --- |
 | `Build-immortalwrt.yml` | 定时（周一 / 周三 04:00 UTC）、手动、`config/` `zdy_pkg/` `zdy_fk_pkg/` 变更 | 并行构建并发布全部设备固件 |
 | `Auto-update.yml` | 定时（每天 03:00 / 15:00 UTC）、手动 | 检查并更新 `gxjc/openclash.ipk`，有变化时触发一次构建 |
+
+构建结束后，`Build-immortalwrt.yml` 里的 `cleanup` job 会按 `run_id` 整组保留最近 5 次构建，更早的构建 Release 与 tag 会被删除（`script/cleanup-old-releases.sh`，可用 `DRY_RUN=1` 预览）。
 
 ### 🖥️ 构建环境要求
 - 工作流固定 `runs-on: ubuntu-24.04`，**不要改回 `ubuntu-latest`**：2026-10-25 起 `ubuntu-latest` 指向 Ubuntu 26.04，其默认 coreutils 换成了 uutils 实现，`install --version` 不含 "GNU"，ImageBuilder 的前置检查会直接失败（曾导致全部设备构建中断）。
