@@ -2,7 +2,6 @@
 
 [![🔧 ImmortalWrt AutoBuilder](https://github.com/QC3284/imagebuilder-actions/actions/workflows/Build-immortalwrt.yml/badge.svg)](https://github.com/QC3284/imagebuilder-actions/actions/workflows/Build-immortalwrt.yml)
 [![OpenClash Update Check](https://github.com/QC3284/imagebuilder-actions/actions/workflows/Auto-update.yml/badge.svg)](https://github.com/QC3284/imagebuilder-actions/actions/workflows/Auto-update.yml)
-[![Clear All Releases](https://github.com/QC3284/imagebuilder-actions/actions/workflows/CLEAR.yml/badge.svg)](https://github.com/QC3284/imagebuilder-actions/actions/workflows/CLEAR.yml)
 
 ### 简介
 ImmortalWrt AutoBuilder 是一个自动化的固件构建系统，用于定期编译和发布 ImmortalWrt 固件。该系统通过 GitHub Actions 实现自动化构建流程，支持多种设备并提供自定义软件包功能。
@@ -93,7 +92,6 @@ https://mirrors.xxx.net/immortalwrt
 | --- | --- | --- |
 | `Build-immortalwrt.yml` | 定时（周一 / 周三 04:00 UTC）、手动、`config/` `zdy_pkg/` `zdy_fk_pkg/` 变更 | 并行构建并发布全部设备固件 |
 | `Auto-update.yml` | 定时（每天 03:00 / 15:00 UTC）、手动 | 检查并更新 `gxjc/openclash.ipk`，有变化时触发一次构建 |
-| `CLEAR.yml` | 定时（每周日 01:00 UTC）、手动 | 删除全部 Release 与 tag，控制存储占用 |
 
 ### 🖥️ 构建环境要求
 - 工作流固定 `runs-on: ubuntu-24.04`，**不要改回 `ubuntu-latest`**：2026-10-25 起 `ubuntu-latest` 指向 Ubuntu 26.04，其默认 coreutils 换成了 uutils 实现，`install --version` 不含 "GNU"，ImageBuilder 的前置检查会直接失败（曾导致全部设备构建中断）。
