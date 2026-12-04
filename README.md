@@ -1,13 +1,16 @@
 # 🔧 ImmortalWrt AutoBuilder
 
+> **⏸️ 暂时停更（2026-12-05）**
+> 本仓库已暂停维护：定时构建与 OpenClash 自动更新均已停用，不再自动发布新固件；历史 Release 与现有配置保持不变。恢复时在 GitHub Actions 页面重新启用 `Build-immortalwrt.yml` 与 `Auto-update.yml`。
+
 [![🔧 ImmortalWrt AutoBuilder](https://github.com/QC3284/imagebuilder-actions/actions/workflows/Build-immortalwrt.yml/badge.svg)](https://github.com/QC3284/imagebuilder-actions/actions/workflows/Build-immortalwrt.yml)
 [![OpenClash Update Check](https://github.com/QC3284/imagebuilder-actions/actions/workflows/Auto-update.yml/badge.svg)](https://github.com/QC3284/imagebuilder-actions/actions/workflows/Auto-update.yml)
 
 ### 简介
-ImmortalWrt AutoBuilder 是一个自动化的固件构建系统，用于定期编译和发布 ImmortalWrt 固件。该系统通过 GitHub Actions 实现自动化构建流程，支持多种设备并提供自定义软件包功能。
+ImmortalWrt AutoBuilder 是一个自动化的固件构建系统，用于编译和发布 ImmortalWrt 固件（当前暂停自动构建，见顶部公告）。该系统通过 GitHub Actions 实现自动化构建流程，支持多种设备并提供自定义软件包功能。
 
 ### 🚀 特性
-- **定时构建**: 每周一和周三中午12点自动运行（北京时间）
+- **定时构建**: 每周一和周三中午12点自动运行（北京时间；当前已暂停）
 - **多设备支持**: 通过配置文件管理多个设备型号
 - **自定义软件包**: 支持为特定设备添加自定义 IPK 软件包
 - **智能下载**: 使用 axel 多线程加速下载 ImageBuilder
@@ -85,6 +88,8 @@ https://mirrors.xxx.net/immortalwrt
 - 只有在对应列表中的设备才会应用相应的自定义软件包
 
 ### 🔄 触发方式
+> 两个工作流均已停用，以下触发方式当前不会生效，仅作说明；恢复时先重新启用工作流。
+
 - **定时触发**: 每周一和周三 UTC 时间凌晨4点（北京时间中午12点）
 - **手动触发**: 通过 GitHub Actions 手动运行
 - **推送触发**: 修改 `config/`、`zdy_pkg/` 或 `zdy_fk_pkg/` 目录下的文件时
